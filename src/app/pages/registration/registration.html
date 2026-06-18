@@ -1,0 +1,145 @@
+<div class="form-container">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <div class="row main-card">
+          <!-- Registration Form -->
+          <div class="col-md-6 left-section">
+            <h2 class="fw-bold mb-2">Create Account</h2>
+            <p class="text-muted mb-4">Register to apply for loans quickly and securely.</p>
+
+            <form>
+              <div class="mb-3">
+                <label class="form-label">Username</label>
+                <input
+                  type="text"
+                  name="userName"
+                  [(ngModel)]="newRegistrationObj.userName"
+                  class="form-control"
+                  placeholder="Enter username"
+                />
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Email Address</label>
+                <input
+                  type="email"
+                  name="emailId"
+                  [(ngModel)]="newRegistrationObj.emailId"
+                  class="form-control"
+                  placeholder="example@gmail.com"
+                />
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Full Name</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  name="fullName"
+                  [(ngModel)]="newRegistrationObj.fullName"
+                  placeholder="Enter full name"
+                />
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label">Password</label>
+                <input
+                  type="password"
+                  class="form-control"
+                  name="password"
+                  [(ngModel)]="newRegistrationObj.password"
+                  placeholder="Create password"
+                />
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label">Confirm password</label>
+                <input
+                  type="password"
+                  class="form-control"
+                  name="cnf password"
+                  [(ngModel)]="confirmPassword"
+                  placeholder="confirm password"
+                />
+              </div>
+              <div class="row">
+                <div class="col-lg-6">
+                  <button
+                    [ngClass]="role == 'Banker' ? 'btn-success' : 'btn-secondary'"
+                    class="btn w-100 btn-sm btn-register"
+                    (click)="getRole('Banker')"
+                  >
+                    <i class="bi bi-person-plus-fill"></i>
+                    Iam Banker
+                  </button>
+                </div>
+                <div class="col-lg-6">
+                  <button
+                    [ngClass]="role == 'Customer' ? 'btn-success' : 'btn-secondary'"
+                    class="btn w-100 btn-sm btn-register"
+                    (click)="getRole('Customer')"
+                  >
+                    <i class="bi bi-person-plus-fill"></i>
+                    Iam customer
+                  </button>
+                </div>
+              </div>
+              <button class="btn btn-primary mt-3 w-100 btn-register" (click)="register()">
+                <i class="bi bi-person-plus-fill"></i>
+                Register Now
+              </button>
+
+              <div class="text-center mt-3">
+                Already have an account?
+                <a href="#" class="text-decoration-none fw-bold"> Login </a>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right Side Description -->
+          <div class="col-md-6 right-section">
+            <h1 class="fw-bold mb-3">Instant Loan Approval</h1>
+
+            <p class="mb-5">
+              Apply for personal, business, or education loans with a secure and simple process. Get
+              approvals within minutes.
+            </p>
+
+            <div class="feature">
+              <h5>
+                <i class="bi bi-lightning-charge-fill"></i>
+                Fast Approval
+              </h5>
+              <p>Quick and hassle-free loan processing.</p>
+            </div>
+
+            <div class="feature">
+              <h5>
+                <i class="bi bi-shield-lock-fill"></i>
+                Secure Platform
+              </h5>
+              <p>Your personal information is fully protected.</p>
+            </div>
+
+            <div class="feature">
+              <h5>
+                <i class="bi bi-cash-stack"></i>
+                Flexible Loan Options
+              </h5>
+              <p>Choose plans that suit your financial needs.</p>
+            </div>
+
+            <div class="feature">
+              <h5>
+                <i class="bi bi-phone-fill"></i>
+                24×7 Support
+              </h5>
+              <p>Our support team is always available to help.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

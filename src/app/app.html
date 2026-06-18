@@ -1,1 +1,64 @@
+<nav class="navbar navbar-expand-lg custom-navbar sticky-top">
+  <div class="container">
+    <!-- Logo -->
+    <a class="navbar-brand fw-bold" href="#"> <i class="bi bi-bank2 me-2"></i>LoanApp </a>
+
+    <!-- Mobile Toggle -->
+    <button
+      class="navbar-toggler shadow-none border-0"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarMenu"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Menu -->
+    <div class="collapse navbar-collapse" id="navbarMenu">
+      <ul class="navbar-nav mx-auto gap-lg-3">
+        <li class="nav-item">
+          <a
+            class="nav-link active"
+            routerLink="/"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+          >
+            <i class="bi bi-house-door me-1"></i>
+            Home
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="application-list" routerLinkActive="active">
+            <i class="bi bi-list-check me-1"></i>
+            Application List
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="new-application" routerLinkActive="active">
+            <i class="bi bi-file-earmark-plus me-1"></i>
+            New Application
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="register" routerLinkActive="active">
+            <i class="bi bi-person-plus me-1"></i>
+            Register
+          </a>
+        </li>
+      </ul>
+
+      <!-- Login Button -->
+      <div class="d-flex">
+        <a routerLink="/login" class="btn btn-login" routerLinkActive="active">
+          <i class="bi bi-box-arrow-in-right me-1"></i>
+          Login
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
 <router-outlet />

@@ -1,0 +1,41 @@
+.form-container {
+  background: linear-gradient(135deg, #0d6efd, #6f42c1);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+.main-card {
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.left-section {
+  padding: 40px;
+}
+
+.right-section {
+  background: linear-gradient(135deg, #d47725, #3fc76f);
+  color: white;
+  padding: 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.feature {
+  margin-bottom: 20px;
+}
+
+.form-control {
+  height: 50px;
+  border-radius: 10px;
+}
+
+.btn-register {
+  height: 50px;
+  border-radius: 10px;
+  font-weight: 600;
+}
