@@ -39,3 +39,135 @@
   border-radius: 10px;
   font-weight: 600;
 }
+
+// Animation
+
+.form-panel {
+  animation: slideFade 0.5s ease;
+}
+
+@keyframes slideFade {
+  from {
+    opacity: 0;
+    transform: translateX(-40px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* Smooth hover effect */
+.main-card {
+  overflow: hidden;
+}
+
+.left-section {
+  transition: all 0.4s ease;
+}
+
+.right-section {
+  transition: all 0.4s ease;
+}
+
+/* Form controls */
+.form-control {
+  transition: all 0.3s ease;
+}
+
+.form-control:focus {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+}
+
+/* Buttons */
+.btn-register {
+  transition: all 0.3s ease;
+}
+
+.btn-register:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Login/Register links */
+.text-decoration-none {
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.text-decoration-none:hover {
+  color: #0d6efd !important;
+}
+
+.login-icon {
+  font-size: 4rem;
+  color: #0d6efd;
+}
+
+.custom-input {
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  transition: 0.3s;
+}
+
+.custom-input:hover {
+  transform: translateY(-2px);
+}
+
+.custom-input .input-group-text {
+  background: #fff;
+  border: none;
+}
+
+.custom-input .form-control {
+  border: none;
+  padding: 15px;
+}
+
+.custom-input .form-control:focus {
+  box-shadow: none;
+}
+
+.btn-login-custom {
+  background: linear-gradient(135deg, #0d6efd, #4f46e5);
+  color: white;
+  border: none;
+  border-radius: 15px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-login-custom:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 30px rgba(13, 110, 253, 0.3);
+}
+
+.forgot-link,
+.register-link {
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.register-link:hover,
+.forgot-link:hover {
+  color: #0d6efd;
+}
+
+.form-panel {
+  animation: fadeSlide 0.5s ease;
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -19,7 +19,7 @@
         <li class="nav-item">
           <a
             class="nav-link active"
-            routerLink="/"
+            routerLink="home"
             routerLinkActive="active"
             [routerLinkActiveOptions]="{ exact: true }"
           >
@@ -42,21 +42,42 @@
           </a>
         </li>
 
-        <li class="nav-item">
-          <a class="nav-link" routerLink="register" routerLinkActive="active">
-            <i class="bi bi-person-plus me-1"></i>
-            Register
-          </a>
-        </li>
+        @if (loggedinUserData && loggedinUserData.userName != '') {
+          <li class="nav-item">
+            <a class="nav-link">
+              <i class="bi bi-person-plus me-1"></i>
+              {{ loggedinUserData.userName }}
+            </a>
+          </li>
+          <li class="nav-item" (click)="onLogout()">
+            <a class="nav-link">
+              <i class="bi bi-person-plus me-1"></i>
+              LogOut
+            </a>
+          </li>
+        } @else {
+          <li class="nav-item">
+            <a class="nav-link" routerLink="register" routerLinkActive="active">
+              <i class="bi bi-person-plus me-1"></i>
+              Register
+            </a>
+          </li>
+          <!-- <li class="nav-item">
+            <a routerLink="/login" class="btn btn-login" routerLinkActive="active">
+              <i class="bi bi-box-arrow-in-right me-1"></i>
+              Login
+            </a>
+          </li> -->
+        }
       </ul>
 
       <!-- Login Button -->
-      <div class="d-flex">
+      <!-- <div class="d-flex">
         <a routerLink="/login" class="btn btn-login" routerLinkActive="active">
           <i class="bi bi-box-arrow-in-right me-1"></i>
           Login
         </a>
-      </div>
+      </div> -->
     </div>
   </div>
 </nav>

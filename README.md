@@ -63,7 +63,42 @@ For more information on using the Angular CLI, including detailed command refere
 # https://freeprojectapi.com/api.html
 
 same login credentials
-"userName": "jayant1",
-"emailId": "jayant1@test.com",
-"password": "jayant111",
+"userName": "kim",
+"password": "test123",
+
+{
+"userId": 14449,
+"userName": "kim",
+"emailId": "kim@gmail.com",
+"fullName": "kimkim",
+"role": "BankEmployee",
+"createdDate": "2026-06-21T07:58:21.56",
+"password": "test123",
 "projectName": "BankLoan",
+"refreshToken": null,
+"refreshTokenExpiryTime": null
+}
+
+Behaviour Subject
+
+1. create a behaviour subject
+   logginedUser = new BehaviourSubject(null)
+
+2. update/pass the null value
+
+userData(user:any){
+this.logginedUser.next(user)
+}
+
+3. in oninit
+   userData:any
+
+componet need to listin to the changes
+
+this.service.logginedUser.subscribe(user:any=>{
+this.userData = userData
+})
+
+4. when data update/changes
+
+this.service.update(res.data)
