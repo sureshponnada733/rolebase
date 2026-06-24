@@ -1,1 +1,210 @@
-<p>newapplication works!</p>
+<div class="container my-5">
+  <div class="card shadow">
+    <div class="card-header bg-primary text-white">
+      <h3 class="mb-0">Loan Application Form</h3>
+    </div>
+
+    <div class="card-body">
+      <form [formGroup]="newApplicationForm">
+        <!-- Personal Information -->
+        <h5 class="mt-4 mb-3">Personal Information</h5>
+
+        <div class="row">
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Full Name</label>
+            <input type="text" formControlName="fullName" class="form-control" name="fullName" />
+          </div>
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Application Status</label>
+            <select
+              class="form-select"
+              formControlName="applicationStatus"
+              name="applicationStatus"
+            >
+              <option value="">Select Status</option>
+              <option>Pending</option>
+              <option>Approved</option>
+              <option>Rejected</option>
+              <option>Under Review</option>
+            </select>
+          </div>
+
+          <div class="col-md-4 mb-3">
+            <label class="form-label">PAN Card</label>
+            <input type="text" formControlName="panCard" class="form-control" name="panCard" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Date of Birth</label>
+            <input
+              type="date"
+              formControlName="dateOfBirth"
+              class="form-control"
+              name="dateOfBirth"
+            />
+          </div>
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" formControlName="email" class="form-control" name="email" />
+          </div>
+
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Phone</label>
+            <input type="tel" formControlName="phone" class="form-control" name="phone" />
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Address</label>
+          <textarea
+            formControlName="address"
+            class="form-control"
+            rows="3"
+            name="address"
+          ></textarea>
+        </div>
+
+        <div class="row">
+          <div class="col-md-4 mb-3">
+            <label class="form-label">City</label>
+            <input type="text" formControlName="city" class="form-control" name="city" />
+          </div>
+
+          <div class="col-md-4 mb-3">
+            <label class="form-label">State</label>
+            <input type="text" formControlName="state" class="form-control" name="state" />
+          </div>
+
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Zip Code</label>
+            <input type="text" formControlName="zipCode" class="form-control" name="zipCode" />
+          </div>
+        </div>
+
+        <!-- Financial Information -->
+        <h5 class="mt-4 mb-3">Financial Information</h5>
+
+        <div class="row">
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Annual Income</label>
+            <input
+              type="number"
+              formControlName="annualIncome"
+              class="form-control"
+              name="annualIncome"
+            />
+          </div>
+
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Employment Status</label>
+            <select class="form-select" formControlName="employmentStatus" name="employmentStatus">
+              <option value="">Select</option>
+              <option>Employed</option>
+              <option>Self Employed</option>
+              <option>Business</option>
+              <option>Retired</option>
+              <option>Student</option>
+              <option>Unemployed</option>
+            </select>
+          </div>
+
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Credit Score</label>
+            <input
+              type="number"
+              formControlName="creditScore"
+              class="form-control"
+              name="creditScore"
+            />
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Assets</label>
+          <textarea formControlName="assets" class="form-control" rows="3" name="assets"></textarea>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label">Date Applied</label>
+          <input
+            type="datetime"
+            formControlName="dateApplied"
+            class="form-control"
+            name="dateApplied"
+          />
+        </div>
+
+        <!-- Existing Loans -->
+        <h5 class="mt-4 mb-3">Existing Loans</h5>
+
+        <div class="table-responsive" formArrayName="loans">
+          <table
+            *ngFor="let loan of loans.controls; let i = index"
+            [formGroupName]="i"
+            class="table table-bordered align-middle"
+          >
+            <thead class="table-light">
+              <tr>
+                <th>Loan ID</th>
+                <th>Bank Name</th>
+                <th>Loan Amount</th>
+                <th>EMI</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <input
+                    type="number"
+                    formControlName="loanID"
+                    class="form-control"
+                    name="loanID"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="text"
+                    formControlName="bankName"
+                    class="form-control"
+                    name="bankName"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="number"
+                    formControlName="loanAmount"
+                    class="form-control"
+                    name="loanAmount"
+                  />
+                </td>
+                <td>
+                  <input type="number" formControlName="emi" class="form-control" name="emi" />
+                </td>
+                <td>
+                  <button type="button" class="ml-4 btn btn-danger" (click)="deleteLoanForm(i)">
+                    <i class="bi bi-trash3"></i>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <button type="button" class="mr-2 btn btn-success" (click)="addNewLoanForm()">
+            <i class="bi bi-plus-circle"></i> Add
+          </button>
+        </div>
+
+        <!-- Actions -->
+        <div class="d-flex justify-content-end gap-2 mt-4">
+          <button type="reset" class="btn btn-secondary">Reset</button>
+          <button type="submit" class="btn btn-primary" (click)="saveLoanAppForm()">
+            Submit Application
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
